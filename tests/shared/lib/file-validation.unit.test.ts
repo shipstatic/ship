@@ -1150,12 +1150,16 @@ describe('File Validation - Boundary Tests', () => {
 
     it('refuses a site with no index.html at its root, under the deployment', () => {
       const result = validateFiles(
-        [createMockFile('about.html', 10), createMockFile('style.css', 10)],
+        [
+          createMockFile('about.html', 10),
+          createMockFile('contact.html', 10),
+          createMockFile('style.css', 10),
+        ],
         config,
       );
 
       expect(result.canDeploy).toBe(false);
-      expect(result.errors).toEqual([{ file: '(2 files)', message: `${NO_HOME} ${NAME_IT}` }]);
+      expect(result.errors).toEqual([{ file: '(3 files)', message: `${NO_HOME} ${NAME_IT}` }]);
       expect(result.validFiles).toHaveLength(0);
       result.files.forEach((f) => {
         expect(f.status).toBe(FILE_VALIDATION_STATUS.VALIDATION_FAILED);
@@ -1206,7 +1210,11 @@ describe('File Validation - Boundary Tests', () => {
 
     it('is reported beside the file refusals, so every problem shows at once', () => {
       const result = validateFiles(
-        [createMockFile('installer.exe', 10), createMockFile('about.html', 10)],
+        [
+          createMockFile('installer.exe', 10),
+          createMockFile('about.html', 10),
+          createMockFile('contact.html', 10),
+        ],
         config,
       );
 
@@ -1215,7 +1223,7 @@ describe('File Validation - Boundary Tests', () => {
           file: 'installer.exe',
           message: 'File "installer.exe" has an extension that is not allowed.',
         },
-        { file: '(2 files)', message: `${NO_HOME} ${NAME_IT}` },
+        { file: '(3 files)', message: `${NO_HOME} ${NAME_IT}` },
       ]);
     });
   });

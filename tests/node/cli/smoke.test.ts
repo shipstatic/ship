@@ -31,7 +31,7 @@ const plain = (s: string) => s.replace(ANSI, '');
  * each command's exact usage and options.
  */
 const HELP = `USAGE
-  ship <path>               Deploy static sites with simplicity
+  ship <path>               Upload your HTML and get a link to share
 
 COMMANDS
   Deployments

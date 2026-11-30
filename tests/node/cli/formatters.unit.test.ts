@@ -74,7 +74,7 @@ describe('claim CTA', () => {
     formatDeployment(anonymousDeployment, { noColor: true });
 
     const output = logs.join('\n');
-    expect(output).toContain('expires in 3 days');
+    expect(output).toContain('this link works for 3 days');
     expect(output).toContain(CLAIM_URL);
     // The details block never lists `claim` as a field — the CTA is its
     // one text rendering.
@@ -86,7 +86,7 @@ describe('claim CTA', () => {
     vi.useFakeTimers({ now: (NOW + 2 * 24 * 60 * 60) * 1000 });
     formatDeployment(anonymousDeployment, { noColor: true });
 
-    expect(logs.join('\n')).toContain('this deployment expires in 24 hours, claim it');
+    expect(logs.join('\n')).toContain('this link works for 24 hours. Open the claim link');
   });
 
   it('omits the CTA entirely for credentialed deploys', () => {

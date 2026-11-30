@@ -379,10 +379,10 @@ export function formatDeployment(
     // the lifetime it was given: the two agree only at the instant of creation.
     const remaining = result.expires ? formatTimeRemaining(result.expires) : null;
     console.log(
-      `IMPORTANT: this deployment ${remaining ? `expires in ${remaining}` : 'will expire'}, claim it to keep permanently:\n${claim}\n`,
+      `IMPORTANT: this link ${remaining ? `works for ${remaining}` : 'will expire'}. Open the claim link to keep it for good:\n${claim}\n`,
     );
     info(
-      `configure a free API key with 'ship config' to deploy to your own account`,
+      `configure a free API key with 'ship config' to publish to your own account`,
       false,
       noColor,
     );

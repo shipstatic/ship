@@ -79,7 +79,7 @@ function helpText(noColor?: boolean): string {
   const icon = (emoji: string) => (noColor ? '' : `${emoji} `);
 
   const output = `${applyBold('USAGE')}
-  ship <path>               ${icon('🚀')}Deploy static sites with simplicity
+  ship <path>               ${icon('🚀')}Upload your HTML and get a link to share
 
 ${applyBold('COMMANDS')}
   ${icon('📦')}${applyBold('Deployments')}
@@ -667,7 +667,7 @@ export function buildProgram(): Command {
 
   program
     .name('ship')
-    .description('🚀 Deploy static sites with simplicity')
+    .description('🚀 Upload your HTML and get a link to share')
     .version(packageJson.version, '-V, --version', 'Show version information')
     .option('--token <token>', 'Any ship token: API key (ship-…) or deploy token (deploy-…)')
     .option('--config <file>', 'Custom config file path')

@@ -420,7 +420,7 @@ describe('processDeployFiles', () => {
 
     it('refuses a deploy with no index.html at its root', async () => {
       await expect(
-        prepare([src('about.html'), src('app.js')], {}, FREE_PLAN_LIMITS),
+        prepare([src('about.html'), src('contact.html'), src('app.js')], {}, FREE_PLAN_LIMITS),
       ).rejects.toThrow(
         "There's no index.html at the top of your site. It's the page visitors see first, so your site needs one.",
       );

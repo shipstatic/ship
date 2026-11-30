@@ -96,9 +96,18 @@ describe('a deploy of Files', () => {
     });
 
     it('refuses files with no index.html at their root', async () => {
-      const files = [new File(['<p>about</p>'], 'about.html', { type: 'text/html' })];
+      const files = [
+        new File(['<p>about</p>'], 'about.html', { type: 'text/html' }),
+        new File(['<p>contact</p>'], 'contact.html', { type: 'text/html' }),
+      ];
 
       await expect(deployFiles(files, {}, FREE_PLAN_LIMITS)).rejects.toThrow(NO_HOME);
+    });
+
+    it('publishes one HTML page on its own, whatever its name', async () => {
+      const files = [new File(['<p>report</p>'], 'report.html', { type: 'text/html' })];
+
+      await expect(deployFiles(files, {}, FREE_PLAN_LIMITS)).resolves.toBeDefined();
     });
 
     it('names the folder that holds the home page, when the site sits a folder down', async () => {

@@ -1,6 +1,6 @@
 # @shipstatic/ship
 
-CLI and SDK for [ShipStatic](https://shipstatic.com). Deploy static websites, landing pages, and prototypes instantly from the terminal or code. Free, no account needed.
+CLI and SDK for [ShipStatic](https://shipstatic.com). Upload your HTML from the terminal or code and get a link to share. Free, no account needed.
 
 ## Try it in seconds, no account needed
 
@@ -10,7 +10,7 @@ npx @shipstatic/ship ./dist
 
 That's all. There's nothing to install and nothing to sign up for: if you have Node.js, you're ready. Point it at the folder your site is built into (`./dist`, `./build`, `./out`), or at a single file.
 
-You get back a link you can share right away, and a claim link. The site stays up for 3 days, and opening the claim link keeps it for good.
+You get back a link you can share right away, and a claim link. The link works for 3 days, and opening the claim link keeps it for good.
 
 Want it private? Add ShipStatic's built-in password protection, and visitors have to type the password before they see anything:
 
@@ -240,7 +240,7 @@ Available on `ship <path>` and `ship deployments upload`:
 ### Authentication
 
 ```javascript
-// No token: deploy only, with no account; the site comes with a claim link and stays up for 3 days
+// No token: publish only, with no account; the link comes with a claim link and works for 3 days
 const ship = new Ship();
 
 // API key: durable, full account
