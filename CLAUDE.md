@@ -1682,7 +1682,7 @@ API drop the field (its live half).
 deployment's files are held to is one table in `@shipstatic/types` ("Deploy
 rules"): `FILE_RULES` per file (name, extension, project, path, file size,
 running total) and `SET_RULES` for the whole (it has files, each path once, no
-more than the plan allows, and a home page). The API judges by
+more than the plan allows, and an `index.html` at its root). The API judges by
 the same table, so a refusal reads the same wherever it is made. This package
 authors no sentence of its own:
 
@@ -1699,12 +1699,10 @@ none), and ends a limit's sentence with the way forward the API delivered
 (`PlatformLimits.suggestions`), so every surface shows it as is and this
 package never learns what a plan is.
 
-**The home page** is the `index.html` at the top, or one HTML page alone at the
-top (`homePage` in `@shipstatic/types`), which the API serves at `/` under its
-own name: `ship report.html` publishes. A deploy with neither is refused before
+**The home page.** A deploy with no `index.html` at the top is refused before
 the first request, and the sentence names the step that fits the files: the
 folder to publish when the site sits one folder down, the page to rename when
-there are several pages but none at the top, or a small `index.html` to add. An empty
+there are pages but none at the top, or a small `index.html` to add. An empty
 `index.html` is refused as EMPTY ("The index.html at the top of your site is
 empty."), because both renderers hand the set rules the files as sent and the
 table decides what is published (`isPublishedFile`: an empty file never is).

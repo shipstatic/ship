@@ -406,7 +406,7 @@ describe('a deploy from paths', () => {
 
   describe('the home page', () => {
     it('refuses a directory with no index.html at its root', async () => {
-      writeTree({ 'site/about.html': HOME, 'site/contact.html': HOME, 'site/app.js': 'js' });
+      writeTree({ 'site/about.html': HOME, 'site/app.js': 'js' });
 
       await expect(deployFrom([at('site')], {}, FREE_PLAN_LIMITS)).rejects.toThrow(NO_INDEX);
     });
@@ -1149,7 +1149,7 @@ describe('a deploy from paths', () => {
     });
 
     it('asks for the limits once the files are found', async () => {
-      writeTree({ 'site/about.html': HOME, 'site/contact.html': HOME });
+      writeTree({ 'site/about.html': HOME });
       const { fetch, deploy } = deployWith(at('site'));
 
       await deploy;
