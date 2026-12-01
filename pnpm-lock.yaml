@@ -25,8 +25,8 @@ importers:
         specifier: 2.5.5
         version: 2.5.5
       '@shipstatic/types':
-        specifier: 3.21.0
-        version: 3.21.0
+        specifier: 3.22.0-beta.0
+        version: 3.22.0-beta.0
       '@types/columnify':
         specifier: ^1.5.4
         version: 1.5.4
@@ -673,8 +673,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@shipstatic/types@3.21.0':
-    resolution: {integrity: sha512-IfZARKPy1hoQcekusXrIO584A5RQj1FLEK5efDc6qPzRPeaGgqLJGIiR4voK4IFK/TpNsqHVzY0454sbONQU5g==}
+  '@shipstatic/types@3.22.0-beta.0':
+    resolution: {integrity: sha512-aeJUjYwfkq78rASeNh0Rz5pqXwQru7V+H9WOfnQEKNTKrEZu7YyD12DrWHYm5JeTJBkCtpZsrVNYuPr+WgzP9w==}
     engines: {node: '>=20.19.0'}
 
   '@sindresorhus/is@4.6.0':
@@ -2218,7 +2218,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.62.3':
     optional: true
 
-  '@shipstatic/types@3.21.0':
+  '@shipstatic/types@3.22.0-beta.0':
     dependencies:
       zod: 4.4.3
 

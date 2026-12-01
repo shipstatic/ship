@@ -504,8 +504,10 @@ describe('processDeployFiles', () => {
     it.each([
       ['text that does not parse', '{"redirects":[],}'],
       ['JSON that is not an object', '[]'],
-    ])('refuses %s as a Config error, the type the server uses', async (_case, config) => {
-      await expect(deploy('ship.json', config)).rejects.toMatchObject({ type: ErrorType.Config });
+    ])('refuses %s as a Validation error, the type the server uses', async (_case, config) => {
+      await expect(deploy('ship.json', config)).rejects.toMatchObject({
+        type: ErrorType.Validation,
+      });
     });
 
     it('reads only the one at the deploy root: anywhere else it is an ordinary file', async () => {
@@ -522,12 +524,12 @@ describe('processDeployFiles', () => {
           {},
           FREE_PLAN_LIMITS,
         ),
-      ).rejects.toMatchObject({ type: ErrorType.Config });
+      ).rejects.toMatchObject({ type: ErrorType.Validation });
     });
 
     it("checks a project's too", async () => {
       await expect(deploy('ship.json', '{ not json', { build: true })).rejects.toMatchObject({
-        type: ErrorType.Config,
+        type: ErrorType.Validation,
       });
     });
   });

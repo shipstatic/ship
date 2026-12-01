@@ -1556,8 +1556,8 @@ so a client judging them would reject configs a newer platform accepts. The
 client checks only what is true of every past and future schema: the text
 parses as JSON (RFC 8259) and its top level is an object. A UTF-8 BOM is
 stripped, as on the server. That catches the hand-edit case (a trailing comma,
-a `//` comment, smart quotes) before any upload, with `ErrorType.Config`. The
-server's own refusal is a validation error. Scope: the exact name at the deploy root
+a `//` comment, smart quotes) before any upload, with `ErrorType.Validation`, as
+the server's own refusal is. Scope: the exact name at the deploy root
 (paths arrive canonical); a `config/ship.json` is an ordinary asset.
 
 ## Error Handling
