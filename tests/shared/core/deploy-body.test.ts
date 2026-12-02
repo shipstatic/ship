@@ -159,7 +159,7 @@ describe('createDeployBody: the declaration', () => {
       ['spa', { spa: true }, 'true'],
       ['buildCommand', { build: true, buildCommand: 'npm run build:site' }, 'npm run build:site'],
       ['outputDir', { build: true, outputDir: 'public' }, 'public'],
-      ['captcha', { captcha: 'recaptcha-proof' }, 'recaptcha-proof'],
+      ['captcha', { captcha: 'captcha-proof' }, 'captcha-proof'],
     ])('sends %s when it is given', (field, context, expected) => {
       expect(body(context).get(field)).toBe(expected);
     });
