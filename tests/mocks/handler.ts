@@ -469,7 +469,7 @@ export async function handleApiRequest(request: Request, state: MockState): Prom
     // described one way. Account-scoped: an unknown id is a 404, never a 403.
     const id = decodeURIComponent(segments[1]);
     const row = state.tokens.find((t) => t.token === id);
-    if (!row) return fail(ShipError.notFound('Token'));
+    if (!row) return fail(ShipError.notFound('Deploy token'));
     return json(row);
   }
 
@@ -478,7 +478,7 @@ export async function handleApiRequest(request: Request, state: MockState): Prom
     // is synchronous, and the identifier is all that is left to name.
     const id = decodeURIComponent(segments[1]);
     const index = state.tokens.findIndex((t) => t.token === id);
-    if (index === -1) return fail(ShipError.notFound('Token'));
+    if (index === -1) return fail(ShipError.notFound('Deploy token'));
     state.tokens.splice(index, 1);
     return json({ token: id } satisfies TokenDeleteResponse);
   }
