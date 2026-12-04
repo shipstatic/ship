@@ -150,7 +150,7 @@ ship.getLimits()              // → the account's platform limits, read now
 
 The `-q` flag outputs only the resource identifier, for piping and scripting:
 
-`ship tokens create -q` is the one exception: it prints the token **secret**, which is shown once and never again.
+`ship tokens create -q` is the one exception: it prints the deploy token's **secret**, which is shown once and never again.
 
 ```bash
 # Deploy and link domain in one pipe
