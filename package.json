@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/ship",
-  "version": "3.14.1-beta.0",
+  "version": "3.14.1",
   "description": "CLI and SDK for ShipStatic. Upload your HTML from the terminal or code and get a link to share. Free, no account needed.",
   "type": "module",
   "main": "./dist/index.cjs",
