@@ -654,12 +654,13 @@ what the wire ANSWERED:
 <canonical key> <resource noun> <past tense, or the wire's own state>
 ```
 
-The key is read from the NOUN (`result[noun]`), so `.url` is unreachable; word
-order belongs to the function; the state override applies everywhere, so an
-operation that becomes asynchronous updates its own sentence. No formatter
-writes a template. `ACKNOWLEDGING` (`delete`, `verify`) names the mutations
-whose response is an acknowledgement, with no entity to render beneath the
-sentence.
+The key is read from the resource's field (`result[resource]`), so `.url` is
+unreachable, and the word is the resource's `NOUN`, its label's word (a
+`token` is a deploy token, CANON §6); word order belongs to the function; the
+state override applies everywhere, so an operation that becomes asynchronous
+updates its own sentence. No formatter writes a template. `ACKNOWLEDGING`
+(`delete`, `verify`) names the mutations whose response is an acknowledgement,
+with no entity to render beneath the sentence.
 
 `announce` has **two occasions, one writer**: `formatOutput` calls it for the
 answer, and `announceStep` calls it mid-command for the first beat of a
@@ -670,7 +671,7 @@ how grammars multiply.
 ```
 mock-deploy-001.shipstatic.com deployment uploaded
 www.example.com domain created            (…updated)
-tok0001 token created
+tok0001 deploy token created
 www.example.com domain verification queued
 www.example.com domain deleted
 brave-otter-a1b2c3d.shipstatic.com deployment deleting: served until cleanup completes
@@ -786,7 +787,7 @@ or output row.
 
 - `-q` prints the domain name; `--json` transmits the `DomainSetResult`,
   byte-identical to `ship domains set --json`.
-- A new external domain gets the same first-link DNS enrichment, because
+- A new custom domain gets the same first-link DNS enrichment, because
   `performDomainSet` is the function `domains set` calls.
 - **`ship ./dist -q` without the flag prints the deployment id, forever**, with
   a test pinning it.
@@ -993,7 +994,7 @@ owner, so the list is not promoted into types.)
 
 ### DNS Enrichment on Domain Create
 
-When `ship domains set <name> [deployment]` creates a new external domain
+When `ship domains set <name> [deployment]` creates a new custom domain
 (`isCreate: true`, a name containing `.`), the CLI fetches `domains.records()`
 and `domains.share()` in parallel and attaches `_dnsRecords` and `_shareUrl`
 for the formatter. The share URL arrives finished from the API

@@ -484,8 +484,8 @@ describe('formatOutput router', () => {
         { operation: 'create', resource: 'token' },
         text,
       );
-      expect(out()).toContain('tok0001 token created');
-      expect(out()).not.toContain('token tok0001 created');
+      expect(out()).toContain('tok0001 deploy token created');
+      expect(out()).not.toContain('deploy token tok0001 created');
     });
   });
 

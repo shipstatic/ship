@@ -190,7 +190,7 @@ deployment's life, and no way to shorten it after the fact.
 ship ./dist --domain www.example.com
 ```
 
-Both spellings are supported and neither replaces the other. The pipe composes interactively: any two commands, wherever `-q` gives you the value the next one wants. `--domain` is one process, one exit code, and one `--json`, which is what CI needs: a `run:` block is `bash -e` **without** `pipefail`, so a pipeline reports only the last command's status and a failed deploy is masked. It answers as the domain, exactly as `ship domains set` does (DNS records and setup link included on a new external domain), and it needs a token, which it checks before uploading anything.
+Both spellings are supported and neither replaces the other. The pipe composes interactively: any two commands, wherever `-q` gives you the value the next one wants. `--domain` is one process, one exit code, and one `--json`, which is what CI needs: a `run:` block is `bash -e` **without** `pipefail`, so a pipeline reports only the last command's status and a failed deploy is masked. It answers as the domain, exactly as `ship domains set` does (DNS records and setup link included on a new custom domain), and it needs a token, which it checks before uploading anything.
 
 ### Shell completion
 

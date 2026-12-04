@@ -645,7 +645,7 @@ describe('CLI command tree (in-process)', () => {
       expect(result.stdout).not.toContain('screenshot:');
     });
 
-    it('a new external domain carries the same first-link DNS enrichment', async () => {
+    it('a new custom domain carries the same first-link DNS enrichment', async () => {
       const result = await runProgram([DEMO_SITE, '--domain', 'www.enriched.com']);
       expect(result.exitCode).toBe(0);
       expect(result.stdout).toContain(A_RECORD_IP);
@@ -1158,7 +1158,7 @@ describe('CLI command tree (in-process)', () => {
       const id = JSON.parse(created.stdout.trim()).token;
       const deletion = await runProgram(['tokens', 'delete', id]);
       expect(deletion.exitCode).toBe(0);
-      expect(deletion.stdout).toBe(`${id} token deleted\n\n`);
+      expect(deletion.stdout).toBe(`${id} deploy token deleted\n\n`);
       expect(mockState().tokens.find((t) => t.token === id)).toBeUndefined();
     });
 

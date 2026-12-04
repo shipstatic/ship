@@ -49,14 +49,14 @@ COMMANDS
   ship domains records <name>           Show required DNS records for domain setup
   ship domains dns <name>               Look up DNS provider for a domain
   ship domains share <name>             Get shareable DNS setup link
-  ship domains verify <name>            Trigger DNS verification for external domain
+  ship domains verify <name>            Trigger DNS verification for a custom domain
   ship domains delete <name>            Delete domain permanently
 
-  Tokens
+  Deploy Tokens
   ship tokens list                      List deploy tokens
   ship tokens create                    Create a new deploy token
-  ship tokens get <token>               Show token information
-  ship tokens delete <token>            Delete token permanently
+  ship tokens get <token>               Show one deploy token
+  ship tokens delete <token>            Delete deploy token permanently
 
   Setup
   ship config                           Save your token

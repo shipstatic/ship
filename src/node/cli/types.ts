@@ -125,7 +125,7 @@ export interface EffectiveOptions extends GlobalOptions, DeployCommandOptions {}
 
 /**
  * Domain with CLI-specific enrichment fields.
- * Added by CLI when creating external domains to show DNS setup info.
+ * Added by CLI when creating custom domains to show DNS setup info.
  * Extends DomainSetResult (Domain + isCreate) since it's used after set operations.
  */
 export interface EnrichedDomain extends DomainSetResult {

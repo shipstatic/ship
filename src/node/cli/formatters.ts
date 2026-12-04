@@ -98,8 +98,8 @@ const PAST_TENSE: Readonly<Partial<Record<Operation, string>>> = {
  * template is a formatter making a choice it does not need to make, and five of
  * them once produced six grammars between them. See CLAUDE.md, "One grammar".
  *
- * Here the key is READ FROM THE NOUN (`result[noun]`), so `.url` is not
- * reachable; the order belongs to the function, not to a call site; and the
+ * Here the key is READ FROM THE RESOURCE'S FIELD (`result[resource]`), so
+ * `.url` is not reachable, and the word is the resource's `NOUN`; the order belongs to the function, not to a call site; and the
  * state override applies everywhere at once, so an operation that becomes
  * asynchronous tomorrow updates its own sentence.
  *
@@ -127,7 +127,7 @@ function announce(result: CLIResult, context: OutputContext): string | null {
 
   const state = readField(result, 'status');
   const consequence = typeof state === 'string' ? IN_FLIGHT[state] : undefined;
-  return `${key} ${resource} ${consequence ? `${state}: ${consequence}` : predicate}`;
+  return `${key} ${NOUN[resource]} ${consequence ? `${state}: ${consequence}` : predicate}`;
 }
 
 /**
@@ -191,6 +191,18 @@ export type Operation =
  * carried around only to undo.
  */
 export type Resource = 'deployment' | 'domain' | 'token' | 'account';
+
+/**
+ * The word a sentence calls each resource: its label's word (CANON.md §6),
+ * which is the field name for all but one. A `token` is a deploy token, since
+ * "token" alone names the credential slot that also takes an API key.
+ */
+const NOUN: Readonly<Record<Resource, string>> = {
+  deployment: 'deployment',
+  domain: 'domain',
+  token: 'deploy token',
+  account: 'account',
+};
 
 /**
  * What the command IS: its verb and its noun. Deliberately NOT what the caller
@@ -267,7 +279,7 @@ export function formatDomain(result: Domain | EnrichedDomain, options: FormatOpt
   // Destructure enrichment fields (undefined when result is plain Domain)
   const { _dnsRecords, _shareUrl, isCreate, ...displayResult } = result as EnrichedDomain;
 
-  // Display pre-fetched DNS records (for new external domains)
+  // Display pre-fetched DNS records (for new custom domains)
   if (_dnsRecords && _dnsRecords.length > 0) {
     console.log();
     info('DNS records to configure:', false, noColor);

@@ -97,14 +97,14 @@ ${applyBold('COMMANDS')}
   ship domains records <name>           Show required DNS records for domain setup
   ship domains dns <name>               Look up DNS provider for a domain
   ship domains share <name>             Get shareable DNS setup link
-  ship domains verify <name>            Trigger DNS verification for external domain
+  ship domains verify <name>            Trigger DNS verification for a custom domain
   ship domains delete <name>            Delete domain permanently
 
-  ${icon('🔑')}${applyBold('Tokens')}
+  ${icon('🔑')}${applyBold('Deploy Tokens')}
   ship tokens list                      List deploy tokens
   ship tokens create                    Create a new deploy token
-  ship tokens get <token>               Show token information
-  ship tokens delete <token>            Delete token permanently
+  ship tokens get <token>               Show one deploy token
+  ship tokens delete <token>            Delete deploy token permanently
 
   ${icon('⚙️')}${applyBold('Setup')}
   ship config                           Save your token
@@ -532,7 +532,7 @@ async function performDomainSet(
   // the resource interface in @shipstatic/types declares this directly, no cast needed.
   const result = await client.domains.set(name, options);
 
-  // Enrich with DNS info for new external domains (pure formatter will display it)
+  // Enrich with DNS info for new custom domains (pure formatter will display it)
   if (result.isCreate && name.includes('.')) {
     try {
       const [records, share] = await Promise.all([
@@ -985,7 +985,7 @@ export function buildProgram(): Command {
 
   domainsCmd
     .command('verify <name>')
-    .description('Trigger DNS verification for external domain')
+    .description('Trigger DNS verification for a custom domain')
     .action(
       withErrorHandling(
         async (
@@ -1144,7 +1144,7 @@ export function buildProgram(): Command {
 
   tokensCmd
     .command('delete <token>')
-    .description('Delete token permanently')
+    .description('Delete deploy token permanently')
     .action(
       withErrorHandling(
         (client: Ship, _options: GlobalOptions, token: string) => client.tokens.delete(token),
