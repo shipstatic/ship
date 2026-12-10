@@ -1064,8 +1064,8 @@ and OpenAI use, so it is public README surface). No env var and **no CLI flag**
 
 ### Ephemeral deployments (`--ttl`)
 
-**The API decides a deployment's lifetime from identity (anonymous: 3 days;
-authenticated: forever), and a requested `ttl` overrides only the
+**The API decides a deployment's lifetime from identity (anonymous: through
+the day 3 days after its birth; authenticated: forever), and a requested `ttl` overrides only the
 authenticated `null`.** The wire owns the fact, so the SDK mirrors it and the
 CLI declares one flag.
 
@@ -1092,9 +1092,10 @@ CLI declares one flag.
   deployment with a non-null `expires`, so the combination cannot succeed.
 
 **Rendering needs nothing new**: `formatValue` humanizes `expires` through
-`formatTimestamp`. The claim CTA's relative phrase is gated on `claim`, which a
-credentialed ttl deploy never carries, and reusing it for `--ttl` would add a
-second duration phrase rather than share one.
+`formatTimestamp`. The claim CTA names the deployment's last day
+(`formatLastDay`), the reading of a public lease, and is gated on `claim`,
+which a credentialed ttl deploy never carries: a requested `ttl` ends at an
+instant, not with a day.
 
 **Recorded absences:**
 

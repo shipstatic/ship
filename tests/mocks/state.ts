@@ -20,6 +20,7 @@ import type {
   Token,
   TokenCreateResponse,
 } from '@shipstatic/types';
+import { publicDeploymentExpiry } from '@shipstatic/types';
 import {
   claimUrl,
   DOMAIN,
@@ -30,7 +31,6 @@ import {
   makeDeployment,
   makeDomain,
   makeToken,
-  PUBLIC_TTL_SECONDS,
   platformDomain,
   timestamps,
 } from '../fixtures/builders';
@@ -140,7 +140,7 @@ export function createMockState(
                 fields.ttl !== undefined
                   ? now + fields.ttl
                   : anonymous
-                    ? now + PUBLIC_TTL_SECONDS
+                    ? publicDeploymentExpiry(now)
                     : null,
             }),
       });

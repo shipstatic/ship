@@ -23,7 +23,7 @@ import type {
   TokenDeleteResponse,
   TokenListResponse,
 } from '@shipstatic/types';
-import { DeploymentStatus, DomainStatus, formatTimeRemaining } from '@shipstatic/types';
+import { DeploymentStatus, DomainStatus, formatLastDay } from '@shipstatic/types';
 import type { CLIResult, EnrichedDomain, EnrichedDomainVerify } from './types.js';
 // No `error` import, and that is a property worth keeping: a formatter renders
 // a RESULT. Every failure — including a rejected request — reaches the user
@@ -387,11 +387,11 @@ export function formatDeployment(
   // Public deployment — claim URL + CTA after details
   const claim = (result as DeploymentCreateResponse).claim;
   if (claim) {
-    // The time it has LEFT, read the way every surface reads a deadline, not
-    // the lifetime it was given: the two agree only at the instant of creation.
-    const remaining = result.expires ? formatTimeRemaining(result.expires) : null;
+    // An unclaimed deployment is up through one day that is the same for every
+    // reader, the platform's one reading of a public lease (`formatLastDay`).
+    const lastDay = result.expires ? formatLastDay(result.expires) : null;
     console.log(
-      `IMPORTANT: this link ${remaining ? `works for ${remaining}` : 'will expire'}. Open the claim link to keep it for good:\n${claim}\n`,
+      `IMPORTANT: this link ${lastDay ? `works until ${lastDay}` : 'will expire'}. Open the claim link to keep it for good:\n${claim}\n`,
     );
     info(
       `configure a free API key with 'ship config' to publish to your own account`,

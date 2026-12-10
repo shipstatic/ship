@@ -50,7 +50,9 @@ const anonymousDeployment = {
   size: 1024,
   status: 'success',
   created: NOW,
-  expires: NOW + 3 * 24 * 60 * 60,
+  // A public lease as the API stamps it: 12:00 UTC on 14 December 2026, the
+  // moment 13 December has ended everywhere on Earth.
+  expires: 1_797_249_600,
   claim: CLAIM_URL,
 } as unknown as DeploymentCreateResponse;
 
@@ -69,24 +71,22 @@ describe('claim CTA', () => {
     vi.restoreAllMocks();
   });
 
-  it('prints the claim URL with the expiry window in text output', () => {
-    vi.useFakeTimers({ now: (NOW + 1) * 1000 });
+  it('prints the claim URL with the last day in text output', () => {
     formatDeployment(anonymousDeployment, { noColor: true });
 
     const output = logs.join('\n');
-    expect(output).toContain('this link works for 3 days');
+    expect(output).toContain('this link works until 13 December. Open the claim link');
     expect(output).toContain(CLAIM_URL);
     // The details block never lists `claim` as a field — the CTA is its
     // one text rendering.
     expect(output).not.toMatch(/^claim:/m);
   });
 
-  it('states the time left, not the lifetime, when shown later', () => {
-    // Two days on, a lifetime reading would still say "3 days".
-    vi.useFakeTimers({ now: (NOW + 2 * 24 * 60 * 60) * 1000 });
+  it('names the same day whenever it is shown', () => {
+    vi.useFakeTimers({ now: Date.parse('2026-12-13T23:00:00Z') });
     formatDeployment(anonymousDeployment, { noColor: true });
 
-    expect(logs.join('\n')).toContain('this link works for 24 hours. Open the claim link');
+    expect(logs.join('\n')).toContain('this link works until 13 December.');
   });
 
   it('omits the CTA entirely for credentialed deploys', () => {

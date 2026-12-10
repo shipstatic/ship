@@ -25,7 +25,7 @@ import type {
   Token,
   TokenCreateResponse,
 } from '@shipstatic/types';
-import { API_KEY, DEPLOY_TOKEN, OAUTH_TOKEN } from '@shipstatic/types';
+import { API_KEY, DEPLOY_TOKEN, OAUTH_TOKEN, publicDeploymentExpiry } from '@shipstatic/types';
 
 // =============================================================================
 // PLATFORM CONSTANTS (wire truth)
@@ -42,9 +42,6 @@ export const CNAME_TARGET = `cname.${DOMAIN}`;
 
 /** The platform's real A record. wire: wrangler.{dev,prod}.jsonc `A_RECORD_IP` */
 export const A_RECORD_IP = '15.204.149.253';
-
-/** Public/anonymous deployment lifetime and claim window. wire: api/src/lib/config.ts */
-export const PUBLIC_TTL_SECONDS = 3 * 24 * 60 * 60;
 
 /**
  * A SAMPLE of the platform's blocklist — deliberately not a copy of it.
@@ -198,14 +195,14 @@ export function makeDeployment(overrides: Partial<Deployment> = {}): Deployment 
 
 /**
  * An anonymous deploy: public-account owned, hence expiring and claimable.
- * wire: deployment-orchestrator.ts (isPublicDeploy → claim + PUBLIC_TTL).
+ * wire: deployment-orchestrator.ts (isPublicDeploy → claim + the public lease).
  */
 export function makePublicDeployment(
   overrides: Partial<DeploymentCreateResponse> = {},
 ): DeploymentCreateResponse {
   const created = overrides.created ?? timestamps.jan2022;
   return {
-    ...makeDeployment({ created, expires: created + PUBLIC_TTL_SECONDS }),
+    ...makeDeployment({ created, expires: publicDeploymentExpiry(created) }),
     claim: claimUrl(),
     ...overrides,
   } satisfies DeploymentCreateResponse;
