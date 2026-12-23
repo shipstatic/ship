@@ -75,7 +75,7 @@ describe('claim CTA', () => {
     formatDeployment(anonymousDeployment, { noColor: true });
 
     const output = logs.join('\n');
-    expect(output).toContain('this link works until 13 December. Open the claim link');
+    expect(output).toContain('this link works until December 13. Open the claim link');
     expect(output).toContain(CLAIM_URL);
     // The details block never lists `claim` as a field — the CTA is its
     // one text rendering.
@@ -86,7 +86,7 @@ describe('claim CTA', () => {
     vi.useFakeTimers({ now: Date.parse('2026-12-13T23:00:00Z') });
     formatDeployment(anonymousDeployment, { noColor: true });
 
-    expect(logs.join('\n')).toContain('this link works until 13 December.');
+    expect(logs.join('\n')).toContain('this link works until December 13.');
   });
 
   it('omits the CTA entirely for credentialed deploys', () => {
